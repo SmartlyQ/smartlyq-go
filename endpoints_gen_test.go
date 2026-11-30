@@ -1348,6 +1348,139 @@ func TestEditsExport(t *testing.T) {
 	})
 }
 
+func TestFunnelsList(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels", func(c *Client) error {
+		_, err := c.Funnels.List(context.Background(), nil, nil)
+		return err
+	})
+}
+
+func TestFunnelsCreate(t *testing.T) {
+	assertEndpoint(t, "POST", "/funnels", func(c *Client) error {
+		_, err := c.Funnels.Create(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsListTemplates(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/templates", func(c *Client) error {
+		_, err := c.Funnels.ListTemplates(context.Background(), nil)
+		return err
+	})
+}
+
+func TestFunnelsListForms(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/forms", func(c *Client) error {
+		_, err := c.Funnels.ListForms(context.Background(), nil)
+		return err
+	})
+}
+
+func TestFunnelsGet(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash", func(c *Client) error {
+		_, err := c.Funnels.Get(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestFunnelsUpdate(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/funnels/test-hash", func(c *Client) error {
+		_, err := c.Funnels.Update(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsDelete(t *testing.T) {
+	assertEndpoint(t, "DELETE", "/funnels/test-hash", func(c *Client) error {
+		_, err := c.Funnels.Delete(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestFunnelsGetPreviewLink(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash/preview-link", func(c *Client) error {
+		_, err := c.Funnels.GetPreviewLink(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestFunnelsListSteps(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash/steps", func(c *Client) error {
+		_, err := c.Funnels.ListSteps(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestFunnelsCreateStep(t *testing.T) {
+	assertEndpoint(t, "POST", "/funnels/test-hash/steps", func(c *Client) error {
+		_, err := c.Funnels.CreateStep(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsReorderSteps(t *testing.T) {
+	assertEndpoint(t, "POST", "/funnels/test-hash/steps/reorder", func(c *Client) error {
+		_, err := c.Funnels.ReorderSteps(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsGetStep(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash/steps/test-stepId", func(c *Client) error {
+		_, err := c.Funnels.GetStep(context.Background(), "test-hash", "test-stepId", nil)
+		return err
+	})
+}
+
+func TestFunnelsUpdateStep(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/funnels/test-hash/steps/test-stepId", func(c *Client) error {
+		_, err := c.Funnels.UpdateStep(context.Background(), "test-hash", "test-stepId", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsDeleteStep(t *testing.T) {
+	assertEndpoint(t, "DELETE", "/funnels/test-hash/steps/test-stepId", func(c *Client) error {
+		_, err := c.Funnels.DeleteStep(context.Background(), "test-hash", "test-stepId", nil)
+		return err
+	})
+}
+
+func TestFunnelsSetStepContent(t *testing.T) {
+	assertEndpoint(t, "PUT", "/funnels/test-hash/steps/test-stepId/content", func(c *Client) error {
+		_, err := c.Funnels.SetStepContent(context.Background(), "test-hash", "test-stepId", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestFunnelsGetStats(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash/stats", func(c *Client) error {
+		_, err := c.Funnels.GetStats(context.Background(), "test-hash", nil, nil)
+		return err
+	})
+}
+
+func TestFunnelsListStepVersions(t *testing.T) {
+	assertEndpoint(t, "GET", "/funnels/test-hash/steps/test-stepId/versions", func(c *Client) error {
+		_, err := c.Funnels.ListStepVersions(context.Background(), "test-hash", "test-stepId", nil)
+		return err
+	})
+}
+
+func TestFunnelsRestoreStepVersion(t *testing.T) {
+	assertEndpoint(t, "POST", "/funnels/test-hash/steps/test-stepId/versions/test-versionId/restore", func(c *Client) error {
+		_, err := c.Funnels.RestoreStepVersion(context.Background(), "test-hash", "test-stepId", "test-versionId", nil)
+		return err
+	})
+}
+
+func TestFunnelsCopyFromUrls(t *testing.T) {
+	assertEndpoint(t, "POST", "/funnels/copy-from-urls", func(c *Client) error {
+		_, err := c.Funnels.CopyFromUrls(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
 func TestImagesGenerate(t *testing.T) {
 	assertEndpoint(t, "POST", "/images/generate", func(c *Client) error {
 		_, err := c.Images.Generate(context.Background(), map[string]any{}, nil)
@@ -2611,6 +2744,118 @@ func TestWebhooksTest(t *testing.T) {
 func TestWebhooksReplayDelivery(t *testing.T) {
 	assertEndpoint(t, "POST", "/webhooks/deliveries/test-id/replay", func(c *Client) error {
 		_, err := c.Webhooks.ReplayDelivery(context.Background(), "test-id", nil)
+		return err
+	})
+}
+
+func TestWebsitesList(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites", func(c *Client) error {
+		_, err := c.Websites.List(context.Background(), nil, nil)
+		return err
+	})
+}
+
+func TestWebsitesCreate(t *testing.T) {
+	assertEndpoint(t, "POST", "/websites", func(c *Client) error {
+		_, err := c.Websites.Create(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesListTemplates(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/templates", func(c *Client) error {
+		_, err := c.Websites.ListTemplates(context.Background(), nil)
+		return err
+	})
+}
+
+func TestWebsitesListForms(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/forms", func(c *Client) error {
+		_, err := c.Websites.ListForms(context.Background(), nil)
+		return err
+	})
+}
+
+func TestWebsitesGet(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/test-hash", func(c *Client) error {
+		_, err := c.Websites.Get(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestWebsitesUpdate(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/websites/test-hash", func(c *Client) error {
+		_, err := c.Websites.Update(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesDelete(t *testing.T) {
+	assertEndpoint(t, "DELETE", "/websites/test-hash", func(c *Client) error {
+		_, err := c.Websites.Delete(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestWebsitesGetPreviewLink(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/test-hash/preview-link", func(c *Client) error {
+		_, err := c.Websites.GetPreviewLink(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestWebsitesListPages(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/test-hash/pages", func(c *Client) error {
+		_, err := c.Websites.ListPages(context.Background(), "test-hash", nil)
+		return err
+	})
+}
+
+func TestWebsitesCreatePage(t *testing.T) {
+	assertEndpoint(t, "POST", "/websites/test-hash/pages", func(c *Client) error {
+		_, err := c.Websites.CreatePage(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesReorderPages(t *testing.T) {
+	assertEndpoint(t, "POST", "/websites/test-hash/pages/reorder", func(c *Client) error {
+		_, err := c.Websites.ReorderPages(context.Background(), "test-hash", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesGetPage(t *testing.T) {
+	assertEndpoint(t, "GET", "/websites/test-hash/pages/test-pageId", func(c *Client) error {
+		_, err := c.Websites.GetPage(context.Background(), "test-hash", "test-pageId", nil)
+		return err
+	})
+}
+
+func TestWebsitesUpdatePage(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/websites/test-hash/pages/test-pageId", func(c *Client) error {
+		_, err := c.Websites.UpdatePage(context.Background(), "test-hash", "test-pageId", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesDeletePage(t *testing.T) {
+	assertEndpoint(t, "DELETE", "/websites/test-hash/pages/test-pageId", func(c *Client) error {
+		_, err := c.Websites.DeletePage(context.Background(), "test-hash", "test-pageId", nil)
+		return err
+	})
+}
+
+func TestWebsitesSetPageContent(t *testing.T) {
+	assertEndpoint(t, "PUT", "/websites/test-hash/pages/test-pageId/content", func(c *Client) error {
+		_, err := c.Websites.SetPageContent(context.Background(), "test-hash", "test-pageId", map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestWebsitesSetHomePage(t *testing.T) {
+	assertEndpoint(t, "POST", "/websites/test-hash/pages/test-pageId/home", func(c *Client) error {
+		_, err := c.Websites.SetHomePage(context.Background(), "test-hash", "test-pageId", nil)
 		return err
 	})
 }

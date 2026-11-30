@@ -441,6 +441,30 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Edits.Update(ctx, uid, body)` | `PATCH /edits/{uid}` | Update a video edit |
 | `client.Edits.Export(ctx, uid)` | `POST /edits/{uid}/export` | Export a video edit |
 
+### Funnels
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `client.Funnels.List(ctx, query)` | `GET /funnels` | List funnels |
+| `client.Funnels.Create(ctx, body)` | `POST /funnels` | Create a funnel |
+| `client.Funnels.ListTemplates(ctx)` | `GET /funnels/templates` | List funnel templates |
+| `client.Funnels.ListForms(ctx)` | `GET /funnels/forms` | List forms to place on steps |
+| `client.Funnels.Get(ctx, hash)` | `GET /funnels/{hash}` | Get a funnel |
+| `client.Funnels.Update(ctx, hash, body)` | `PATCH /funnels/{hash}` | Update a funnel |
+| `client.Funnels.Delete(ctx, hash)` | `DELETE /funnels/{hash}` | Delete a funnel |
+| `client.Funnels.GetPreviewLink(ctx, hash)` | `GET /funnels/{hash}/preview-link` | Get the funnel's preview links |
+| `client.Funnels.ListSteps(ctx, hash)` | `GET /funnels/{hash}/steps` | List a funnel's steps |
+| `client.Funnels.CreateStep(ctx, hash, body)` | `POST /funnels/{hash}/steps` | Add a step |
+| `client.Funnels.ReorderSteps(ctx, hash, body)` | `POST /funnels/{hash}/steps/reorder` | Reorder steps |
+| `client.Funnels.GetStep(ctx, hash, stepId)` | `GET /funnels/{hash}/steps/{step_id}` | Get a step |
+| `client.Funnels.UpdateStep(ctx, hash, stepId, body)` | `PATCH /funnels/{hash}/steps/{step_id}` | Update a step |
+| `client.Funnels.DeleteStep(ctx, hash, stepId)` | `DELETE /funnels/{hash}/steps/{step_id}` | Delete a step |
+| `client.Funnels.SetStepContent(ctx, hash, stepId, body)` | `PUT /funnels/{hash}/steps/{step_id}/content` | Set a step's page |
+| `client.Funnels.GetStats(ctx, hash, query)` | `GET /funnels/{hash}/stats` | Get funnel stats |
+| `client.Funnels.ListStepVersions(ctx, hash, stepId)` | `GET /funnels/{hash}/steps/{step_id}/versions` | List a step's versions |
+| `client.Funnels.RestoreStepVersion(ctx, hash, stepId, versionId)` | `POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore` | Restore a step version |
+| `client.Funnels.CopyFromUrls(ctx, body)` | `POST /funnels/copy-from-urls` | Copy a funnel from page addresses |
+
 ### Images
 
 | Method | Endpoint | Description |
@@ -686,6 +710,27 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Webhooks.ListLogs(ctx, query)` | `GET /webhooks/logs` | List webhook delivery logs |
 | `client.Webhooks.Test(ctx, id)` | `POST /webhooks/{id}/test` | Send test webhook |
 | `client.Webhooks.ReplayDelivery(ctx, id)` | `POST /webhooks/deliveries/{id}/replay` | Replay a webhook delivery |
+
+### Websites
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `client.Websites.List(ctx, query)` | `GET /websites` | List websites |
+| `client.Websites.Create(ctx, body)` | `POST /websites` | Create a website |
+| `client.Websites.ListTemplates(ctx)` | `GET /websites/templates` | List website templates |
+| `client.Websites.ListForms(ctx)` | `GET /websites/forms` | List forms to place on pages |
+| `client.Websites.Get(ctx, hash)` | `GET /websites/{hash}` | Get a website |
+| `client.Websites.Update(ctx, hash, body)` | `PATCH /websites/{hash}` | Update a website |
+| `client.Websites.Delete(ctx, hash)` | `DELETE /websites/{hash}` | Delete a website |
+| `client.Websites.GetPreviewLink(ctx, hash)` | `GET /websites/{hash}/preview-link` | Get the website's preview links |
+| `client.Websites.ListPages(ctx, hash)` | `GET /websites/{hash}/pages` | List a website's pages |
+| `client.Websites.CreatePage(ctx, hash, body)` | `POST /websites/{hash}/pages` | Add a page |
+| `client.Websites.ReorderPages(ctx, hash, body)` | `POST /websites/{hash}/pages/reorder` | Reorder pages |
+| `client.Websites.GetPage(ctx, hash, pageId)` | `GET /websites/{hash}/pages/{page_id}` | Get a page |
+| `client.Websites.UpdatePage(ctx, hash, pageId, body)` | `PATCH /websites/{hash}/pages/{page_id}` | Update a page |
+| `client.Websites.DeletePage(ctx, hash, pageId)` | `DELETE /websites/{hash}/pages/{page_id}` | Delete a page |
+| `client.Websites.SetPageContent(ctx, hash, pageId, body)` | `PUT /websites/{hash}/pages/{page_id}/content` | Set a page's page |
+| `client.Websites.SetHomePage(ctx, hash, pageId)` | `POST /websites/{hash}/pages/{page_id}/home` | Make a page the home page |
 
 ### WhatsApp
 

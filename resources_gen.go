@@ -29,6 +29,7 @@ type resources struct {
 	CRMTasks      *CRMTasksResource
 	Messages      *MessagesResource
 	Edits         *EditsResource
+	Funnels       *FunnelsResource
 	Images        *ImagesResource
 	Jobs          *JobsResource
 	Logs          *LogsResource
@@ -42,6 +43,7 @@ type resources struct {
 	URLs          *URLsResource
 	Videos        *VideosResource
 	Webhooks      *WebhooksResource
+	Websites      *WebsitesResource
 	WhatsApp      *WhatsAppResource
 	Workspaces    *WorkspacesResource
 }
@@ -67,6 +69,7 @@ func (c *Client) initResources() {
 	c.CRMTasks = &CRMTasksResource{client: c}
 	c.Messages = &MessagesResource{client: c}
 	c.Edits = &EditsResource{client: c}
+	c.Funnels = &FunnelsResource{client: c}
 	c.Images = &ImagesResource{client: c}
 	c.Jobs = &JobsResource{client: c}
 	c.Logs = &LogsResource{client: c}
@@ -80,6 +83,7 @@ func (c *Client) initResources() {
 	c.URLs = &URLsResource{client: c}
 	c.Videos = &VideosResource{client: c}
 	c.Webhooks = &WebhooksResource{client: c}
+	c.Websites = &WebsitesResource{client: c}
 	c.WhatsApp = &WhatsAppResource{client: c}
 	c.Workspaces = &WorkspacesResource{client: c}
 }
@@ -1460,6 +1464,142 @@ func (r *EditsResource) Export(ctx context.Context, uid string, opts *RequestOpt
 	return r.client.do(ctx, "POST", "/edits/"+url.PathEscape(uid)+"/export", nil, nil, opts)
 }
 
+// FunnelsResource groups the Funnels endpoints.
+type FunnelsResource struct{ client *Client }
+
+// List - List funnels.
+//
+// GET /funnels
+func (r *FunnelsResource) List(ctx context.Context, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels", query, nil, opts)
+}
+
+// Create - Create a funnel.
+//
+// POST /funnels
+func (r *FunnelsResource) Create(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/funnels", nil, body, opts)
+}
+
+// ListTemplates - List funnel templates.
+//
+// GET /funnels/templates
+func (r *FunnelsResource) ListTemplates(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/templates", nil, nil, opts)
+}
+
+// ListForms - List forms to place on steps.
+//
+// GET /funnels/forms
+func (r *FunnelsResource) ListForms(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/forms", nil, nil, opts)
+}
+
+// Get - Get a funnel.
+//
+// GET /funnels/{hash}
+func (r *FunnelsResource) Get(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash), nil, nil, opts)
+}
+
+// Update - Update a funnel.
+//
+// PATCH /funnels/{hash}
+func (r *FunnelsResource) Update(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/funnels/"+url.PathEscape(hash), nil, body, opts)
+}
+
+// Delete - Delete a funnel.
+//
+// DELETE /funnels/{hash}
+func (r *FunnelsResource) Delete(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "DELETE", "/funnels/"+url.PathEscape(hash), nil, nil, opts)
+}
+
+// GetPreviewLink - Get the funnel's preview links.
+//
+// GET /funnels/{hash}/preview-link
+func (r *FunnelsResource) GetPreviewLink(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash)+"/preview-link", nil, nil, opts)
+}
+
+// ListSteps - List a funnel's steps.
+//
+// GET /funnels/{hash}/steps
+func (r *FunnelsResource) ListSteps(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash)+"/steps", nil, nil, opts)
+}
+
+// CreateStep - Add a step.
+//
+// POST /funnels/{hash}/steps
+func (r *FunnelsResource) CreateStep(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/funnels/"+url.PathEscape(hash)+"/steps", nil, body, opts)
+}
+
+// ReorderSteps - Reorder steps.
+//
+// POST /funnels/{hash}/steps/reorder
+func (r *FunnelsResource) ReorderSteps(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/funnels/"+url.PathEscape(hash)+"/steps/reorder", nil, body, opts)
+}
+
+// GetStep - Get a step.
+//
+// GET /funnels/{hash}/steps/{step_id}
+func (r *FunnelsResource) GetStep(ctx context.Context, hash string, stepId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId), nil, nil, opts)
+}
+
+// UpdateStep - Update a step.
+//
+// PATCH /funnels/{hash}/steps/{step_id}
+func (r *FunnelsResource) UpdateStep(ctx context.Context, hash string, stepId string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId), nil, body, opts)
+}
+
+// DeleteStep - Delete a step.
+//
+// DELETE /funnels/{hash}/steps/{step_id}
+func (r *FunnelsResource) DeleteStep(ctx context.Context, hash string, stepId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "DELETE", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId), nil, nil, opts)
+}
+
+// SetStepContent - Set a step's page.
+//
+// PUT /funnels/{hash}/steps/{step_id}/content
+func (r *FunnelsResource) SetStepContent(ctx context.Context, hash string, stepId string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PUT", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId)+"/content", nil, body, opts)
+}
+
+// GetStats - Get funnel stats.
+//
+// GET /funnels/{hash}/stats
+func (r *FunnelsResource) GetStats(ctx context.Context, hash string, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash)+"/stats", query, nil, opts)
+}
+
+// ListStepVersions - List a step's versions.
+//
+// GET /funnels/{hash}/steps/{step_id}/versions
+func (r *FunnelsResource) ListStepVersions(ctx context.Context, hash string, stepId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId)+"/versions", nil, nil, opts)
+}
+
+// RestoreStepVersion - Restore a step version.
+//
+// POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore
+func (r *FunnelsResource) RestoreStepVersion(ctx context.Context, hash string, stepId string, versionId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/funnels/"+url.PathEscape(hash)+"/steps/"+url.PathEscape(stepId)+"/versions/"+url.PathEscape(versionId)+"/restore", nil, nil, opts)
+}
+
+// CopyFromUrls - Copy a funnel from page addresses.
+//
+// POST /funnels/copy-from-urls
+func (r *FunnelsResource) CopyFromUrls(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/funnels/copy-from-urls", nil, body, opts)
+}
+
 // ImagesResource groups the Images endpoints.
 type ImagesResource struct{ client *Client }
 
@@ -2764,6 +2904,121 @@ func (r *WebhooksResource) Test(ctx context.Context, id string, opts *RequestOpt
 // POST /webhooks/deliveries/{id}/replay
 func (r *WebhooksResource) ReplayDelivery(ctx context.Context, id string, opts *RequestOptions) (*Envelope, error) {
 	return r.client.do(ctx, "POST", "/webhooks/deliveries/"+url.PathEscape(id)+"/replay", nil, nil, opts)
+}
+
+// WebsitesResource groups the Websites endpoints.
+type WebsitesResource struct{ client *Client }
+
+// List - List websites.
+//
+// GET /websites
+func (r *WebsitesResource) List(ctx context.Context, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites", query, nil, opts)
+}
+
+// Create - Create a website.
+//
+// POST /websites
+func (r *WebsitesResource) Create(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/websites", nil, body, opts)
+}
+
+// ListTemplates - List website templates.
+//
+// GET /websites/templates
+func (r *WebsitesResource) ListTemplates(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/templates", nil, nil, opts)
+}
+
+// ListForms - List forms to place on pages.
+//
+// GET /websites/forms
+func (r *WebsitesResource) ListForms(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/forms", nil, nil, opts)
+}
+
+// Get - Get a website.
+//
+// GET /websites/{hash}
+func (r *WebsitesResource) Get(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/"+url.PathEscape(hash), nil, nil, opts)
+}
+
+// Update - Update a website.
+//
+// PATCH /websites/{hash}
+func (r *WebsitesResource) Update(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/websites/"+url.PathEscape(hash), nil, body, opts)
+}
+
+// Delete - Delete a website.
+//
+// DELETE /websites/{hash}
+func (r *WebsitesResource) Delete(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "DELETE", "/websites/"+url.PathEscape(hash), nil, nil, opts)
+}
+
+// GetPreviewLink - Get the website's preview links.
+//
+// GET /websites/{hash}/preview-link
+func (r *WebsitesResource) GetPreviewLink(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/"+url.PathEscape(hash)+"/preview-link", nil, nil, opts)
+}
+
+// ListPages - List a website's pages.
+//
+// GET /websites/{hash}/pages
+func (r *WebsitesResource) ListPages(ctx context.Context, hash string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/"+url.PathEscape(hash)+"/pages", nil, nil, opts)
+}
+
+// CreatePage - Add a page.
+//
+// POST /websites/{hash}/pages
+func (r *WebsitesResource) CreatePage(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/websites/"+url.PathEscape(hash)+"/pages", nil, body, opts)
+}
+
+// ReorderPages - Reorder pages.
+//
+// POST /websites/{hash}/pages/reorder
+func (r *WebsitesResource) ReorderPages(ctx context.Context, hash string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/websites/"+url.PathEscape(hash)+"/pages/reorder", nil, body, opts)
+}
+
+// GetPage - Get a page.
+//
+// GET /websites/{hash}/pages/{page_id}
+func (r *WebsitesResource) GetPage(ctx context.Context, hash string, pageId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/websites/"+url.PathEscape(hash)+"/pages/"+url.PathEscape(pageId), nil, nil, opts)
+}
+
+// UpdatePage - Update a page.
+//
+// PATCH /websites/{hash}/pages/{page_id}
+func (r *WebsitesResource) UpdatePage(ctx context.Context, hash string, pageId string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/websites/"+url.PathEscape(hash)+"/pages/"+url.PathEscape(pageId), nil, body, opts)
+}
+
+// DeletePage - Delete a page.
+//
+// DELETE /websites/{hash}/pages/{page_id}
+func (r *WebsitesResource) DeletePage(ctx context.Context, hash string, pageId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "DELETE", "/websites/"+url.PathEscape(hash)+"/pages/"+url.PathEscape(pageId), nil, nil, opts)
+}
+
+// SetPageContent - Set a page's page.
+//
+// PUT /websites/{hash}/pages/{page_id}/content
+func (r *WebsitesResource) SetPageContent(ctx context.Context, hash string, pageId string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PUT", "/websites/"+url.PathEscape(hash)+"/pages/"+url.PathEscape(pageId)+"/content", nil, body, opts)
+}
+
+// SetHomePage - Make a page the home page.
+//
+// POST /websites/{hash}/pages/{page_id}/home
+func (r *WebsitesResource) SetHomePage(ctx context.Context, hash string, pageId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/websites/"+url.PathEscape(hash)+"/pages/"+url.PathEscape(pageId)+"/home", nil, nil, opts)
 }
 
 // WhatsAppResource groups the WhatsApp endpoints.
