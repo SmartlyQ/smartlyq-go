@@ -234,6 +234,20 @@ func (r *AdsResource) DuplicateSet(ctx context.Context, id string, opts *Request
 	return r.client.do(ctx, "POST", "/ads/ad-sets/"+url.PathEscape(id)+"/duplicate", nil, nil, opts)
 }
 
+// CreateSet - Add ads to an ad set.
+//
+// POST /ads/ad-sets/{id}/ads
+func (r *AdsResource) CreateSet(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/ads/ad-sets/"+url.PathEscape(id)+"/ads", nil, body, opts)
+}
+
+// GetLaunch - Get an ad launch.
+//
+// GET /ads/launches/{id}
+func (r *AdsResource) GetLaunch(ctx context.Context, id string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/ads/launches/"+url.PathEscape(id), nil, nil, opts)
+}
+
 // ArchiveSet - Archive an ad set.
 //
 // POST /ads/ad-sets/{id}/archive

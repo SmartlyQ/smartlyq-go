@@ -182,6 +182,8 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.PauseSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `client.Ads.ResumeSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |
 | `client.Ads.DuplicateSet(ctx, id)` | `POST /ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
+| `client.Ads.CreateSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
+| `client.Ads.GetLaunch(ctx, id)` | `GET /ads/launches/{id}` | Get an ad launch |
 | `client.Ads.ArchiveSet(ctx, id)` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `client.Ads.List(ctx, query)` | `GET /ads/ads` | List ads |
 | `client.Ads.Get(ctx, id)` | `GET /ads/ads/{id}` | Get an ad |
