@@ -503,8 +503,6 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Media.Delete(ctx, mediaId)` | `DELETE /media/{media_id}` | Delete media |
 | `client.Media.GetUploadUrl(ctx, body)` | `POST /media/upload-url` | Get presigned upload URL |
 | `client.Media.ConfirmUpload(ctx, mediaId)` | `POST /media/{media_id}/confirm` | Confirm a presigned upload |
-| `client.Media.CreateUploadLink(ctx)` | `POST /media/upload-links` | Create an upload link |
-| `client.Media.GetUploadLink(ctx, id)` | `GET /media/upload-links/{id}` | Get the files of an upload link |
 | `client.Media.UploadDirect(ctx, body)` | `POST /media/upload-direct` | Upload a file directly |
 
 ### Presentations

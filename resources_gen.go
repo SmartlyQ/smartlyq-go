@@ -1745,20 +1745,6 @@ func (r *MediaResource) ConfirmUpload(ctx context.Context, mediaId string, opts 
 	return r.client.do(ctx, "POST", "/media/"+url.PathEscape(mediaId)+"/confirm", nil, nil, opts)
 }
 
-// CreateUploadLink - Create an upload link.
-//
-// POST /media/upload-links
-func (r *MediaResource) CreateUploadLink(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
-	return r.client.do(ctx, "POST", "/media/upload-links", nil, nil, opts)
-}
-
-// GetUploadLink - Get the files of an upload link.
-//
-// GET /media/upload-links/{id}
-func (r *MediaResource) GetUploadLink(ctx context.Context, id string, opts *RequestOptions) (*Envelope, error) {
-	return r.client.do(ctx, "GET", "/media/upload-links/"+url.PathEscape(id), nil, nil, opts)
-}
-
 // UploadDirect - Upload a file directly.
 //
 // POST /media/upload-direct

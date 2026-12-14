@@ -1614,20 +1614,6 @@ func TestMediaConfirmUpload(t *testing.T) {
 	})
 }
 
-func TestMediaCreateUploadLink(t *testing.T) {
-	assertEndpoint(t, "POST", "/media/upload-links", func(c *Client) error {
-		_, err := c.Media.CreateUploadLink(context.Background(), nil)
-		return err
-	})
-}
-
-func TestMediaGetUploadLink(t *testing.T) {
-	assertEndpoint(t, "GET", "/media/upload-links/test-id", func(c *Client) error {
-		_, err := c.Media.GetUploadLink(context.Background(), "test-id", nil)
-		return err
-	})
-}
-
 func TestMediaUploadDirect(t *testing.T) {
 	assertEndpoint(t, "POST", "/media/upload-direct", func(c *Client) error {
 		_, err := c.Media.UploadDirect(context.Background(), map[string]any{}, nil)
