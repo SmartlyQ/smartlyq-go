@@ -178,6 +178,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.BulkCampaignStatus(ctx, body)` | `POST /ads/campaigns/bulk-status` | Bulk pause/resume campaigns |
 | `client.Ads.ListSets(ctx, query)` | `GET /ads/ad-sets` | List ad sets |
 | `client.Ads.GetSet(ctx, id)` | `GET /ads/ad-sets/{id}` | Get an ad set |
+| `client.Ads.UpdateSet(ctx, id, body)` | `PATCH /ads/ad-sets/{id}` | Update an ad set |
 | `client.Ads.DeleteSet(ctx, id)` | `DELETE /ads/ad-sets/{id}` | Delete an ad set |
 | `client.Ads.PauseSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `client.Ads.ResumeSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |

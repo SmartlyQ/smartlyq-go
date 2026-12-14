@@ -206,6 +206,13 @@ func (r *AdsResource) GetSet(ctx context.Context, id string, opts *RequestOption
 	return r.client.do(ctx, "GET", "/ads/ad-sets/"+url.PathEscape(id), nil, nil, opts)
 }
 
+// UpdateSet - Update an ad set.
+//
+// PATCH /ads/ad-sets/{id}
+func (r *AdsResource) UpdateSet(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/ads/ad-sets/"+url.PathEscape(id), nil, body, opts)
+}
+
 // DeleteSet - Delete an ad set.
 //
 // DELETE /ads/ad-sets/{id}

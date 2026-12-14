@@ -144,6 +144,13 @@ func TestAdsGetSet(t *testing.T) {
 	})
 }
 
+func TestAdsUpdateSet(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/ads/ad-sets/test-id", func(c *Client) error {
+		_, err := c.Ads.UpdateSet(context.Background(), "test-id", map[string]any{}, nil)
+		return err
+	})
+}
+
 func TestAdsDeleteSet(t *testing.T) {
 	assertEndpoint(t, "DELETE", "/ads/ad-sets/test-id", func(c *Client) error {
 		_, err := c.Ads.DeleteSet(context.Background(), "test-id", nil)
