@@ -262,11 +262,32 @@ func (r *AdsResource) List(ctx context.Context, query map[string]string, opts *R
 	return r.client.do(ctx, "GET", "/ads/ads", query, nil, opts)
 }
 
+// ListMedia - List the Meta media library.
+//
+// GET /ads/media
+func (r *AdsResource) ListMedia(ctx context.Context, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/ads/media", query, nil, opts)
+}
+
+// UploadMedia - Save to the Meta media library.
+//
+// POST /ads/media
+func (r *AdsResource) UploadMedia(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/ads/media", nil, body, opts)
+}
+
 // Get - Get an ad.
 //
 // GET /ads/ads/{id}
 func (r *AdsResource) Get(ctx context.Context, id string, opts *RequestOptions) (*Envelope, error) {
 	return r.client.do(ctx, "GET", "/ads/ads/"+url.PathEscape(id), nil, nil, opts)
+}
+
+// Update - Change an ad.
+//
+// PATCH /ads/ads/{id}
+func (r *AdsResource) Update(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "PATCH", "/ads/ads/"+url.PathEscape(id), nil, body, opts)
 }
 
 // Delete - Delete an ad.
@@ -1715,6 +1736,20 @@ func (r *MediaResource) GetUploadUrl(ctx context.Context, body map[string]any, o
 // POST /media/{media_id}/confirm
 func (r *MediaResource) ConfirmUpload(ctx context.Context, mediaId string, opts *RequestOptions) (*Envelope, error) {
 	return r.client.do(ctx, "POST", "/media/"+url.PathEscape(mediaId)+"/confirm", nil, nil, opts)
+}
+
+// CreateUploadLink - Create an upload link.
+//
+// POST /media/upload-links
+func (r *MediaResource) CreateUploadLink(ctx context.Context, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/media/upload-links", nil, nil, opts)
+}
+
+// GetUploadLink - Get the files of an upload link.
+//
+// GET /media/upload-links/{id}
+func (r *MediaResource) GetUploadLink(ctx context.Context, id string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/media/upload-links/"+url.PathEscape(id), nil, nil, opts)
 }
 
 // UploadDirect - Upload a file directly.

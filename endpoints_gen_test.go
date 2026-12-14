@@ -200,9 +200,30 @@ func TestAdsList(t *testing.T) {
 	})
 }
 
+func TestAdsListMedia(t *testing.T) {
+	assertEndpoint(t, "GET", "/ads/media", func(c *Client) error {
+		_, err := c.Ads.ListMedia(context.Background(), nil, nil)
+		return err
+	})
+}
+
+func TestAdsUploadMedia(t *testing.T) {
+	assertEndpoint(t, "POST", "/ads/media", func(c *Client) error {
+		_, err := c.Ads.UploadMedia(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
 func TestAdsGet(t *testing.T) {
 	assertEndpoint(t, "GET", "/ads/ads/test-id", func(c *Client) error {
 		_, err := c.Ads.Get(context.Background(), "test-id", nil)
+		return err
+	})
+}
+
+func TestAdsUpdate(t *testing.T) {
+	assertEndpoint(t, "PATCH", "/ads/ads/test-id", func(c *Client) error {
+		_, err := c.Ads.Update(context.Background(), "test-id", map[string]any{}, nil)
 		return err
 	})
 }
@@ -1582,6 +1603,20 @@ func TestMediaGetUploadUrl(t *testing.T) {
 func TestMediaConfirmUpload(t *testing.T) {
 	assertEndpoint(t, "POST", "/media/test-mediaId/confirm", func(c *Client) error {
 		_, err := c.Media.ConfirmUpload(context.Background(), "test-mediaId", nil)
+		return err
+	})
+}
+
+func TestMediaCreateUploadLink(t *testing.T) {
+	assertEndpoint(t, "POST", "/media/upload-links", func(c *Client) error {
+		_, err := c.Media.CreateUploadLink(context.Background(), nil)
+		return err
+	})
+}
+
+func TestMediaGetUploadLink(t *testing.T) {
+	assertEndpoint(t, "GET", "/media/upload-links/test-id", func(c *Client) error {
+		_, err := c.Media.GetUploadLink(context.Background(), "test-id", nil)
 		return err
 	})
 }
