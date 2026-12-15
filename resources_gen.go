@@ -444,6 +444,13 @@ func (r *AdsResource) TargetingSearch(ctx context.Context, query map[string]stri
 	return r.client.do(ctx, "GET", "/ads/targeting-search", query, nil, opts)
 }
 
+// ListPages - List the Facebook Pages of an ad account.
+//
+// GET /ads/pages
+func (r *AdsResource) ListPages(ctx context.Context, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/ads/pages", query, nil, opts)
+}
+
 // ListPagePosts - List a Page's organic posts.
 //
 // GET /ads/pages/{page_id}/posts

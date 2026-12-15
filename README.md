@@ -212,6 +212,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.SyncAccounts(ctx)` | `POST /ads/sync` | Trigger an account sync |
 | `client.Ads.Analytics(ctx, query)` | `GET /ads/analytics` | Ads performance analytics |
 | `client.Ads.TargetingSearch(ctx, query)` | `GET /ads/targeting-search` | Search Meta interest targeting |
+| `client.Ads.ListPages(ctx, query)` | `GET /ads/pages` | List the Facebook Pages of an ad account |
 | `client.Ads.ListPagePosts(ctx, pageId, query)` | `GET /ads/pages/{page_id}/posts` | List a Page's organic posts |
 
 ### AI Captain

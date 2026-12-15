@@ -382,6 +382,13 @@ func TestAdsTargetingSearch(t *testing.T) {
 	})
 }
 
+func TestAdsListPages(t *testing.T) {
+	assertEndpoint(t, "GET", "/ads/pages", func(c *Client) error {
+		_, err := c.Ads.ListPages(context.Background(), nil, nil)
+		return err
+	})
+}
+
 func TestAdsListPagePosts(t *testing.T) {
 	assertEndpoint(t, "GET", "/ads/pages/test-pageId/posts", func(c *Client) error {
 		_, err := c.Ads.ListPagePosts(context.Background(), "test-pageId", nil, nil)
