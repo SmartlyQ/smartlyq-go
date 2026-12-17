@@ -375,6 +375,13 @@ func TestAdsSyncAccounts(t *testing.T) {
 	})
 }
 
+func TestAdsGetResults(t *testing.T) {
+	assertEndpoint(t, "GET", "/ads/results", func(c *Client) error {
+		_, err := c.Ads.GetResults(context.Background(), nil, nil)
+		return err
+	})
+}
+
 func TestAdsAnalytics(t *testing.T) {
 	assertEndpoint(t, "GET", "/ads/analytics", func(c *Client) error {
 		_, err := c.Ads.Analytics(context.Background(), nil, nil)

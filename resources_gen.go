@@ -437,6 +437,13 @@ func (r *AdsResource) SyncAccounts(ctx context.Context, opts *RequestOptions) (*
 	return r.client.do(ctx, "POST", "/ads/sync", nil, nil, opts)
 }
 
+// GetResults - Rank results over any dates or all time.
+//
+// GET /ads/results
+func (r *AdsResource) GetResults(ctx context.Context, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/ads/results", query, nil, opts)
+}
+
 // Analytics - Ads performance analytics.
 //
 // GET /ads/analytics

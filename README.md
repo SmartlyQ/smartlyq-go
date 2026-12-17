@@ -211,6 +211,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.ListAuditLog(ctx, query)` | `GET /ads/audit-log` | List audit log entries |
 | `client.Ads.AudienceEstimate(ctx, body)` | `POST /ads/estimate` | Audience-size estimate |
 | `client.Ads.SyncAccounts(ctx)` | `POST /ads/sync` | Trigger an account sync |
+| `client.Ads.GetResults(ctx, query)` | `GET /ads/results` | Rank results over any dates or all time |
 | `client.Ads.Analytics(ctx, query)` | `GET /ads/analytics` | Ads performance analytics |
 | `client.Ads.TargetingSearch(ctx, query)` | `GET /ads/targeting-search` | Search Meta interest targeting |
 | `client.Ads.ListPages(ctx, query)` | `GET /ads/pages` | List the Facebook Pages of an ad account |
