@@ -174,6 +174,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.PauseCampaign(ctx, id, body)` | `POST /ads/campaigns/{id}/pause` | Pause a campaign |
 | `client.Ads.ResumeCampaign(ctx, id, body)` | `POST /ads/campaigns/{id}/resume` | Resume a campaign |
 | `client.Ads.DuplicateCampaign(ctx, id)` | `POST /ads/campaigns/{id}/duplicate` | Duplicate a campaign |
+| `client.Ads.CreateAdSet(ctx, id, body)` | `POST /ads/campaigns/{id}/ad-sets` | Add an ad set to a campaign |
 | `client.Ads.ArchiveCampaign(ctx, id)` | `POST /ads/campaigns/{id}/archive` | Archive a campaign |
 | `client.Ads.BulkCampaignStatus(ctx, body)` | `POST /ads/campaigns/bulk-status` | Bulk pause/resume campaigns |
 | `client.Ads.ListSets(ctx, query)` | `GET /ads/ad-sets` | List ad sets |
@@ -183,7 +184,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.PauseSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/pause` | Pause an ad set |
 | `client.Ads.ResumeSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/resume` | Resume an ad set |
 | `client.Ads.DuplicateSet(ctx, id)` | `POST /ads/ad-sets/{id}/duplicate` | Duplicate an ad set |
-| `client.Ads.CreateSet(ctx, id, body)` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
+| `client.Ads.CreateAdSetAds(ctx, id, body)` | `POST /ads/ad-sets/{id}/ads` | Add ads to an ad set |
 | `client.Ads.GetLaunch(ctx, id)` | `GET /ads/launches/{id}` | Get an ad launch |
 | `client.Ads.ArchiveSet(ctx, id)` | `POST /ads/ad-sets/{id}/archive` | Archive an ad set |
 | `client.Ads.List(ctx, query)` | `GET /ads/ads` | List ads |

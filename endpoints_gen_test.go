@@ -116,6 +116,13 @@ func TestAdsDuplicateCampaign(t *testing.T) {
 	})
 }
 
+func TestAdsCreateAdSet(t *testing.T) {
+	assertEndpoint(t, "POST", "/ads/campaigns/test-id/ad-sets", func(c *Client) error {
+		_, err := c.Ads.CreateAdSet(context.Background(), "test-id", map[string]any{}, nil)
+		return err
+	})
+}
+
 func TestAdsArchiveCampaign(t *testing.T) {
 	assertEndpoint(t, "POST", "/ads/campaigns/test-id/archive", func(c *Client) error {
 		_, err := c.Ads.ArchiveCampaign(context.Background(), "test-id", nil)
@@ -179,9 +186,9 @@ func TestAdsDuplicateSet(t *testing.T) {
 	})
 }
 
-func TestAdsCreateSet(t *testing.T) {
+func TestAdsCreateAdSetAds(t *testing.T) {
 	assertEndpoint(t, "POST", "/ads/ad-sets/test-id/ads", func(c *Client) error {
-		_, err := c.Ads.CreateSet(context.Background(), "test-id", map[string]any{}, nil)
+		_, err := c.Ads.CreateAdSetAds(context.Background(), "test-id", map[string]any{}, nil)
 		return err
 	})
 }

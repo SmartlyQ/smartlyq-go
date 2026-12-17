@@ -178,6 +178,13 @@ func (r *AdsResource) DuplicateCampaign(ctx context.Context, id string, opts *Re
 	return r.client.do(ctx, "POST", "/ads/campaigns/"+url.PathEscape(id)+"/duplicate", nil, nil, opts)
 }
 
+// CreateAdSet - Add an ad set to a campaign.
+//
+// POST /ads/campaigns/{id}/ad-sets
+func (r *AdsResource) CreateAdSet(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/ads/campaigns/"+url.PathEscape(id)+"/ad-sets", nil, body, opts)
+}
+
 // ArchiveCampaign - Archive a campaign.
 //
 // POST /ads/campaigns/{id}/archive
@@ -241,10 +248,10 @@ func (r *AdsResource) DuplicateSet(ctx context.Context, id string, opts *Request
 	return r.client.do(ctx, "POST", "/ads/ad-sets/"+url.PathEscape(id)+"/duplicate", nil, nil, opts)
 }
 
-// CreateSet - Add ads to an ad set.
+// CreateAdSetAds - Add ads to an ad set.
 //
 // POST /ads/ad-sets/{id}/ads
-func (r *AdsResource) CreateSet(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+func (r *AdsResource) CreateAdSetAds(ctx context.Context, id string, body map[string]any, opts *RequestOptions) (*Envelope, error) {
 	return r.client.do(ctx, "POST", "/ads/ad-sets/"+url.PathEscape(id)+"/ads", nil, body, opts)
 }
 
