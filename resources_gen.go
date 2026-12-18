@@ -1932,6 +1932,27 @@ func (r *SEOResource) Serp(ctx context.Context, body map[string]any, opts *Reque
 	return r.client.do(ctx, "POST", "/seo/serp", nil, body, opts)
 }
 
+// YoutubeSerp - YouTube search results.
+//
+// POST /seo/youtube-serp
+func (r *SEOResource) YoutubeSerp(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/seo/youtube-serp", nil, body, opts)
+}
+
+// YoutubeVideo - YouTube video details.
+//
+// POST /seo/youtube-video
+func (r *SEOResource) YoutubeVideo(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/seo/youtube-video", nil, body, opts)
+}
+
+// YoutubeSubtitles - YouTube video transcript.
+//
+// POST /seo/youtube-subtitles
+func (r *SEOResource) YoutubeSubtitles(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/seo/youtube-subtitles", nil, body, opts)
+}
+
 // KeywordDifficulty - Keyword difficulty.
 //
 // POST /seo/keyword-difficulty

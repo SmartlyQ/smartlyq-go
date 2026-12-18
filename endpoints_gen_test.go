@@ -1789,6 +1789,27 @@ func TestSEOSerp(t *testing.T) {
 	})
 }
 
+func TestSEOYoutubeSerp(t *testing.T) {
+	assertEndpoint(t, "POST", "/seo/youtube-serp", func(c *Client) error {
+		_, err := c.SEO.YoutubeSerp(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestSEOYoutubeVideo(t *testing.T) {
+	assertEndpoint(t, "POST", "/seo/youtube-video", func(c *Client) error {
+		_, err := c.SEO.YoutubeVideo(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestSEOYoutubeSubtitles(t *testing.T) {
+	assertEndpoint(t, "POST", "/seo/youtube-subtitles", func(c *Client) error {
+		_, err := c.SEO.YoutubeSubtitles(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
 func TestSEOKeywordDifficulty(t *testing.T) {
 	assertEndpoint(t, "POST", "/seo/keyword-difficulty", func(c *Client) error {
 		_, err := c.SEO.KeywordDifficulty(context.Background(), map[string]any{}, nil)

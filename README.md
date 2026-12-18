@@ -548,6 +548,9 @@ All methods below are available on the client. Every method also accepts a trail
 | --- | --- | --- |
 | `client.SEO.KeywordResearch(ctx, body)` | `POST /seo/keyword-research` | Keyword research |
 | `client.SEO.Serp(ctx, body)` | `POST /seo/serp` | Live SERP lookup |
+| `client.SEO.YoutubeSerp(ctx, body)` | `POST /seo/youtube-serp` | YouTube search results |
+| `client.SEO.YoutubeVideo(ctx, body)` | `POST /seo/youtube-video` | YouTube video details |
+| `client.SEO.YoutubeSubtitles(ctx, body)` | `POST /seo/youtube-subtitles` | YouTube video transcript |
 | `client.SEO.KeywordDifficulty(ctx, body)` | `POST /seo/keyword-difficulty` | Keyword difficulty |
 | `client.SEO.RankedKeywords(ctx, body)` | `POST /seo/ranked-keywords` | Ranked keywords (rank tracking) |
 | `client.SEO.DomainOverview(ctx, body)` | `POST /seo/domain-overview` | Domain rank overview |
