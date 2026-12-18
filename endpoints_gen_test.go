@@ -2335,6 +2335,13 @@ func TestSocialUpdatePostMetadata(t *testing.T) {
 	})
 }
 
+func TestSocialGetPostYoutubeMetadata(t *testing.T) {
+	assertEndpoint(t, "GET", "/social/posts/test-postId/youtube-metadata", func(c *Client) error {
+		_, err := c.Social.GetPostYoutubeMetadata(context.Background(), "test-postId", nil)
+		return err
+	})
+}
+
 func TestSocialSyncExternalPosts(t *testing.T) {
 	assertEndpoint(t, "POST", "/social/posts/sync-external", func(c *Client) error {
 		_, err := c.Social.SyncExternalPosts(context.Background(), map[string]any{}, nil)

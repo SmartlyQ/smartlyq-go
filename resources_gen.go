@@ -2484,6 +2484,13 @@ func (r *SocialResource) UpdatePostMetadata(ctx context.Context, postId string, 
 	return r.client.do(ctx, "POST", "/social/posts/"+url.PathEscape(postId)+"/update-metadata", nil, body, opts)
 }
 
+// GetPostYoutubeMetadata - Get YouTube metadata.
+//
+// GET /social/posts/{post_id}/youtube-metadata
+func (r *SocialResource) GetPostYoutubeMetadata(ctx context.Context, postId string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/social/posts/"+url.PathEscape(postId)+"/youtube-metadata", nil, nil, opts)
+}
+
 // SyncExternalPosts - Sync external posts.
 //
 // POST /social/posts/sync-external

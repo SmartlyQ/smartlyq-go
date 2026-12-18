@@ -636,6 +636,7 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Social.XUnretweet(ctx, accountId, tweetId)` | `DELETE /social/accounts/{account_id}/x/retweets/{tweet_id}` | Undo retweet |
 | `client.Social.EditPublishedPost(ctx, postId, body)` | `POST /social/posts/{post_id}/edit` | Edit published post |
 | `client.Social.UpdatePostMetadata(ctx, postId, body)` | `POST /social/posts/{post_id}/update-metadata` | Update YouTube metadata |
+| `client.Social.GetPostYoutubeMetadata(ctx, postId)` | `GET /social/posts/{post_id}/youtube-metadata` | Get YouTube metadata |
 | `client.Social.SyncExternalPosts(ctx, body)` | `POST /social/posts/sync-external` | Sync external posts |
 | `client.Social.AccountInsights(ctx, accountId)` | `GET /social/accounts/{account_id}/insights` | Live account insights |
 | `client.Social.GmbLocations(ctx, accountId, query)` | `GET /social/accounts/{account_id}/gmb/locations` | List Google locations |
