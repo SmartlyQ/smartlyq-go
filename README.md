@@ -200,6 +200,8 @@ All methods below are available on the client. Every method also accepts a trail
 | `client.Ads.ListAudiences(ctx, query)` | `GET /ads/audiences` | List audiences |
 | `client.Ads.CreateAudience(ctx, body)` | `POST /ads/audiences` | Create an audience |
 | `client.Ads.ListPixels(ctx, query)` | `GET /ads/pixels` | List pixels / conversion destinations |
+| `client.Ads.CreatePixel(ctx, body)` | `POST /ads/pixels` | Create a Meta pixel |
+| `client.Ads.GetPixel(ctx, id, query)` | `GET /ads/pixels/{id}` | Get one pixel with its events |
 | `client.Ads.ListLeadForms(ctx, query)` | `GET /ads/lead-forms` | List lead forms |
 | `client.Ads.CreateLeadForm(ctx, body)` | `POST /ads/lead-forms` | Create a lead form |
 | `client.Ads.ListCreatives(ctx, query)` | `GET /ads/creatives` | List creatives |

@@ -298,6 +298,20 @@ func TestAdsListPixels(t *testing.T) {
 	})
 }
 
+func TestAdsCreatePixel(t *testing.T) {
+	assertEndpoint(t, "POST", "/ads/pixels", func(c *Client) error {
+		_, err := c.Ads.CreatePixel(context.Background(), map[string]any{}, nil)
+		return err
+	})
+}
+
+func TestAdsGetPixel(t *testing.T) {
+	assertEndpoint(t, "GET", "/ads/pixels/test-id", func(c *Client) error {
+		_, err := c.Ads.GetPixel(context.Background(), "test-id", nil, nil)
+		return err
+	})
+}
+
 func TestAdsListLeadForms(t *testing.T) {
 	assertEndpoint(t, "GET", "/ads/lead-forms", func(c *Client) error {
 		_, err := c.Ads.ListLeadForms(context.Background(), nil, nil)

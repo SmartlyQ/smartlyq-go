@@ -360,6 +360,20 @@ func (r *AdsResource) ListPixels(ctx context.Context, query map[string]string, o
 	return r.client.do(ctx, "GET", "/ads/pixels", query, nil, opts)
 }
 
+// CreatePixel - Create a Meta pixel.
+//
+// POST /ads/pixels
+func (r *AdsResource) CreatePixel(ctx context.Context, body map[string]any, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "POST", "/ads/pixels", nil, body, opts)
+}
+
+// GetPixel - Get one pixel with its events.
+//
+// GET /ads/pixels/{id}
+func (r *AdsResource) GetPixel(ctx context.Context, id string, query map[string]string, opts *RequestOptions) (*Envelope, error) {
+	return r.client.do(ctx, "GET", "/ads/pixels/"+url.PathEscape(id), query, nil, opts)
+}
+
 // ListLeadForms - List lead forms.
 //
 // GET /ads/lead-forms
